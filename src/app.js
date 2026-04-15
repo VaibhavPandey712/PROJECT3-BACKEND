@@ -7,7 +7,7 @@ import postRoutes from "./routes/post.route.js"
 const app = express()
 
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: "https://project3-backend-mn6l.onrender.com",
   credentials: true
 }))
 app.use(express.json())

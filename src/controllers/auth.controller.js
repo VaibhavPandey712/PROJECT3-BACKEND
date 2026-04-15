@@ -25,7 +25,7 @@ export async function registerController(req, res) {
         id: user._id
     }, process.env.JWT_SECRET)
 
-    res.cookie("token", token, { maxage: 1000 * 60 * 60  })
+    res.cookie("token", token, { maxage: 1000 * 60 * 60 })
 
     res.status(201).json({
         message: "Registered Successfully",
@@ -57,7 +57,11 @@ export async function loginController(req, res) {
         id: userExists._id
     }, process.env.JWT_SECRET)
 
-    res.cookie("token", token, { maxage: 1000 * 60 * 60 * 24 })
+    res.cookie("token", token, { maxage: 1000 * 60 * 60 * 24 ,
+        httpOnly: true,
+        secure:true,
+        sameSite:"none"
+    })
 
     res.json({
         message: "User Logged in Successfully",
