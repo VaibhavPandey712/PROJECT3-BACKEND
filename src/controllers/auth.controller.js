@@ -57,7 +57,8 @@ export async function loginController(req, res) {
         id: userExists._id
     }, process.env.JWT_SECRET)
 
-    res.cookie("token", token, { maxage: 1000 * 60 * 60 * 24 ,
+    res.cookie("token", token, { 
+        maxage: 1000 * 60 * 60 * 24 ,
         httpOnly: true,
         secure:true,
         sameSite:"none"

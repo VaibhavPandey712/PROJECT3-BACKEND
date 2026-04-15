@@ -7,9 +7,14 @@ import postRoutes from "./routes/post.route.js"
 const app = express()
 
 app.use(cors({
-  origin: "https://project3-backend-mn6l.onrender.com",
+  origin: [
+    "http://localhost:3000",
+    "http://127.0.0.1:5500",
+    "https://project3-frontend-4ovv.onrender.com"
+  ],
   credentials: true
-}))
+}));
+
 app.use(express.json())
 app.use(cookieParser())
 app.use("/api/auth", authRoutes);
